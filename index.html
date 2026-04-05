@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Samos 2026">
+<meta name="theme-color" content="#1a6b4a">
+<title>Samos 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#1a6b4a; --green-l:#e8f5ee; --green-m:#9fe1cb;
+  --amber:#e8960a; --amber-l:#fef3d6;
+  --blue:#185FA5;  --blue-l:#deeef9;
+  --hike:#3B6D11;  --hike-l:#e4f0d6;
+  --food:#9B4800;  --food-l:#faeeda;
+  --vill:#534AB7;  --vill-l:#eeedfe;
+  --dark:#111810;  --gray:#5a5a52; --gray-l:#f4f4f2;
+  --white:#fafaf8; --card:#ffffff;
+  --r:16px; --rs:10px;
+  --sh:0 4px 20px rgba(26,107,74,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark)}
+
+/* ── SHELL ── */
+#app{display:flex;flex-direction:column;height:100dvh;height:100vh}
+#pages{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+
+/* ── NAV ── */
+nav{
+  display:flex;background:rgba(250,250,248,.97);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid rgba(26,107,74,.10);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  flex-shrink:0;
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:10px 4px 8px;background:none;border:none;cursor:pointer;
+  color:var(--gray);font-family:'DM Sans',sans-serif;
+  font-size:10px;font-weight:500;gap:3px;transition:color .18s;
+}
+.nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.nb.on{color:var(--green)}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--green);opacity:0;transition:opacity .18s}
+.nb.on .dot{opacity:1}
+
+/* ── PAGES ── */
+.pg{display:none;padding-bottom:16px}
+.pg.on{display:block}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(160deg,#1a6b4a 0%,#0f4a32 55%,#0a2d1f 100%);
+  padding:52px 22px 36px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 20%,rgba(255,255,255,.05) 0%,transparent 60%);
+}
+.hl{font-size:11px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:6px}
+.ht{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:#fff;line-height:1.0;margin-bottom:4px}
+.hs{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:24px}
+.fc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fcard{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);border-radius:var(--rs);padding:12px 14px}
+.fcl{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.fct{font-family:'Playfair Display',serif;font-size:24px;color:#fff;font-weight:700}
+.fcr{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px}
+.fci{font-size:10px;color:rgba(255,255,255,.4);margin-top:5px}
+.pnr{display:inline-flex;align-items:center;gap:6px;background:rgba(232,150,10,.2);border:1px solid rgba(232,150,10,.4);border-radius:20px;padding:6px 12px;font-size:11px;font-weight:700;color:#f5c84a;margin-top:14px;letter-spacing:1px}
+
+/* ── VERBLIJF ── */
+.sec{padding:18px 16px 0}
+.sec-t{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--gray);text-transform:uppercase;margin-bottom:10px}
+.vcard{background:var(--card);border:1px solid rgba(26,107,74,.14);border-radius:var(--r);padding:14px;box-shadow:var(--sh);display:flex;align-items:center;gap:12px}
+.vi{width:46px;height:46px;border-radius:12px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.vn{font-size:14px;font-weight:700;color:var(--dark)}
+.vl{font-size:11px;color:var(--gray);margin-top:2px}
+.vd{display:flex;gap:12px;margin-top:7px}
+.vdi{font-size:11px}.vdi b{color:var(--green);font-weight:700}
+
+/* ── COUNTDOWN ── */
+.cd{background:rgba(26,107,74,.07);border:1px solid rgba(26,107,74,.15);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;gap:0}
+.cdb{flex:1;text-align:center}
+.cdn{font-family:'Playfair Display',serif;font-size:30px;color:var(--green);font-weight:700;line-height:1}
+.cdl{font-size:10px;color:var(--gray);margin-top:2px}
+.cds{width:1px;height:36px;background:rgba(26,107,74,.2)}
+
+/* ── PAGE HEADER ── */
+.ph{background:linear-gradient(160deg,#1a6b4a 0%,#2d9b6f 100%);padding:52px 20px 20px}
+.pht{font-family:'Playfair Display',serif;font-size:28px;color:#fff;font-weight:700}
+.phs{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+
+/* ── DAGPROGRAMMA ── */
+.dl{padding:14px 14px 0}
+.di{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
+.dh{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none}
+.dh:active{background:var(--gray-l)}
+.dnb{width:36px;height:36px;border-radius:10px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--green);flex-shrink:0}
+.dti{font-size:13px;font-weight:600;color:var(--dark);line-height:1.3}
+.dtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.2px}
+.t-beach{background:var(--blue-l);color:var(--blue)}
+.t-hike{background:var(--hike-l);color:var(--hike)}
+.t-food{background:var(--food-l);color:var(--food)}
+.t-village{background:var(--vill-l);color:var(--vill)}
+.t-rest{background:var(--gray-l);color:var(--gray)}
+.chev{color:#ccc;flex-shrink:0;transition:transform .2s;margin-left:auto}
+.di.open .chev{transform:rotate(90deg)}
+.db{display:none;border-top:1px solid rgba(0,0,0,.05)}
+.di.open .db{display:block}
+.ar{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(0,0,0,.04)}
+.ar:last-child{border-bottom:none}
+.adot{width:6px;height:6px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0}
+.at2{font-size:12px;font-weight:600;color:var(--dark)}
+.ad{font-size:11px;color:var(--gray);margin-top:2px;line-height:1.5}
+
+/* ── STRAND ── */
+.bg2{padding:14px 14px 0;display:grid;gap:10px}
+.bc{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.bb{height:86px;display:flex;align-items:flex-end;padding:10px 14px;position:relative;background:linear-gradient(135deg,#0090c8 0%,#004e7c 100%)}
+.bb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 20%,rgba(0,0,0,.45) 100%)}
+.bnw{position:relative;z-index:1}
+.bn{font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:700}
+.bd2{font-size:10px;color:rgba(255,255,255,.7)}
+.bbody{padding:11px 14px}
+.bst{color:var(--amber);font-size:13px;margin-bottom:4px}
+.bdesc{font-size:11px;color:var(--gray);line-height:1.6;margin-bottom:8px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--gray-l);color:var(--gray)}
+.chip-g{background:var(--green-l);color:var(--green)}
+.chip-b{background:var(--blue-l);color:var(--blue)}
+.chip-a{background:var(--amber-l);color:#7a5000}
+
+/* ── INFO ── */
+.ic2{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
+.ich{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--green-l);border-bottom:1px solid rgba(26,107,74,.12)}
+.ichi{font-size:18px}
+.icht{font-size:13px;font-weight:700;color:var(--green)}
+.ichs{font-size:11px;color:var(--gray);margin-top:1px}
+.ir{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid rgba(0,0,0,.04);align-items:flex-start}
+.ir:last-child{border-bottom:none}
+.il{font-size:10px;font-weight:700;color:var(--gray);width:72px;flex-shrink:0;padding-top:1px;text-transform:uppercase;letter-spacing:.4px}
+.iv{font-size:12px;color:var(--dark);flex:1;line-height:1.5}
+.iv a{color:var(--blue);text-decoration:none;font-weight:700}
+.iv.phone{color:var(--blue);font-weight:700;font-size:13px}
+.iv.star{color:var(--amber);font-weight:700}
+.iv.warn{color:#c0392b;font-weight:700}
+.iv.green{color:var(--green);font-weight:600}
+
+/* ── TIPS ── */
+.tb{margin:0 14px 10px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.tbh{padding:11px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tbh.g{background:var(--green-l);color:var(--green)}
+.tbh.a{background:var(--food-l);color:var(--food)}
+.tbh.b{background:var(--blue-l);color:var(--blue)}
+.tbh.h{background:var(--hike-l);color:var(--hike)}
+.ti{padding:9px 14px;border-bottom:1px solid rgba(0,0,0,.04)}
+.ti:last-child{border-bottom:none}
+.tit{font-size:12px;font-weight:600;color:var(--dark)}
+.tid{font-size:11px;color:var(--gray);margin-top:2px;line-height:1.5}
+
+.sp{height:16px}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- pages wrapper -->
+  <div id="pages">
+
+    <!-- HOME -->
+    <div class="pg on" id="pg-home">
+      <div class="hero">
+        <div class="hl">Vakantie 2026</div>
+        <div class="ht">Samos</div>
+        <div class="hs">Griekenland &nbsp;·&nbsp; 16 – 26 mei 2026</div>
+        <div class="fc">
+          <div class="fcard">
+            <div class="fcl">Heenvlucht</div>
+            <div class="fct">06:40</div>
+            <div class="fcr">AMS → SMI</div>
+            <div class="fci">za 16 mei · HV 5695 · 4u25 direct</div>
+          </div>
+          <div class="fcard">
+            <div class="fcl">Terugvlucht</div>
+            <div class="fct">11:15</div>
+            <div class="fcr">SMI → AMS</div>
+            <div class="fci">di 26 mei · HV 5696 · 2u40 direct</div>
+          </div>
+        </div>
+        <div class="pnr">✓ &nbsp;PNR: XEZPJJ</div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-t">Verblijf</div>
+        <div class="vcard">
+          <div class="vi">🏨</div>
+          <div>
+            <div class="vn">Potokaki Beachfront</div>
+            <div class="vl">Potokaki · bij Pythagorion · Samos</div>
+            <div class="vd">
+              <div class="vdi">Check-in <b>16 mei</b></div>
+              <div class="vdi">Check-out <b>26 mei</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-t">Aftellen tot vertrek</div>
+        <div class="cd">
+          <div class="cdb"><div class="cdn" id="cd-d">–</div><div class="cdl">dagen</div></div>
+          <div class="cds"></div>
+          <div class="cdb"><div class="cdn" id="cd-h">–</div><div class="cdl">uren</div></div>
+          <div class="cds"></div>
+          <div class="cdb"><div class="cdn" id="cd-m">–</div><div class="cdl">minuten</div></div>
+        </div>
+      </div>
+      <div class="sp"></div>
+    </div>
+
+    <!-- PROGRAMMA -->
+    <div class="pg" id="pg-prog">
+      <div class="ph">
+        <div class="pht">Dagprogramma</div>
+        <div class="phs">9 dagen · tik een dag voor details</div>
+      </div>
+      <div class="dl" id="day-list"></div>
+      <div class="sp"></div>
+    </div>
+
+    <!-- STRANDEN -->
+    <div class="pg" id="pg-beach">
+      <div class="ph">
+        <div class="pht">Stranden</div>
+        <div class="phs">6 stranden op jullie programma</div>
+      </div>
+      <div class="bg2" id="beach-grid"></div>
+      <div class="sp"></div>
+    </div>
+
+    <!-- INFO -->
+    <div class="pg" id="pg-info">
+      <div class="ph">
+        <div class="pht">Informatie</div>
+        <div class="phs">Restaurants, winery & contacten</div>
+      </div>
+      <div style="padding:14px 14px 0" id="info-list"></div>
+      <div class="sp"></div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="pg" id="pg-tips">
+      <div class="ph">
+        <div class="pht">Tips & Checklist</div>
+        <div class="phs">Alles om goed voorbereid te zijn</div>
+      </div>
+      <div style="height:14px"></div>
+      <div id="tips-list"></div>
+      <div class="sp"></div>
+    </div>
+
+  </div><!-- /pages -->
+
+  <!-- NAV -->
+  <nav>
+    <button class="nb on" data-page="home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Home<div class="dot"></div>
+    </button>
+    <button class="nb" data-page="prog">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Programma<div class="dot"></div>
+    </button>
+    <button class="nb" data-page="beach">
+      <svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C12 12 8 8 4 8M12 12C12 12 16 8 20 8M4 8C4 8 6 4 12 4C18 4 20 8 20 8"/><line x1="2" y1="22" x2="22" y2="22"/></svg>
+      Stranden<div class="dot"></div>
+    </button>
+    <button class="nb" data-page="info">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="3"/></svg>
+      Info<div class="dot"></div>
+    </button>
+    <button class="nb" data-page="tips">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Tips<div class="dot"></div>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<script>
+// ── NAVIGATIE ────────────────────────────────────────────────────────────
+document.querySelectorAll('.nb').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var page = this.getAttribute('data-page');
+    // pages
+    document.querySelectorAll('.pg').forEach(function(p) { p.classList.remove('on'); });
+    document.getElementById('pg-' + page).classList.add('on');
+    // nav buttons
+    document.querySelectorAll('.nb').forEach(function(b) { b.classList.remove('on'); });
+    this.classList.add('on');
+    // scroll naar top
+    document.getElementById('pages').scrollTop = 0;
+  });
+});
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+var DAYS = [
+  { n:'1', t:'Aankomst & verkenning — Kokkari',
+    tags:[['strand','beach'],['eten & drinken','food']],
+    acts:[
+      {t:'Huurauto ophalen', d:'Onmisbaar — reserveer vooraf online voor de beste prijs. Balies aanwezig in aankomstterminal Samos Airport (SMI).'},
+      {t:'Kokkari slenteren', d:'Pittoresk vissersdorpje aan de noordkust. Smalle straatjes, mooie haven, boulevards vol taverna\'s langs het water.'},
+      {t:'Diner bij Restaurant Alfa', d:'#1 van Kokkari. Gegrilde zeebaars, octopus, feta saganaki, linguine met mosselen. Diner voor 2 ca. €60-85. Dessert vaak gratis erbij.'},
+    ]
+  },
+  { n:'2', t:'Wandeling Nachtegaalvallei',
+    tags:[['wandelen','hike'],['dorpje','village'],['eten & drinken','food']],
+    acts:[
+      {t:'Kokkari → Vourliotes → Manolates (~8 km)', d:'Route 18 + 25. Schaduwrijke bossen, kabbelende beekjes, wijngaarden. 4-5 uur incl. lunch. Wandelkaarten bij souvenirwinkel Pinoccio in Kokkari.'},
+      {t:'Lunch bij Kallisti restaurant', d:'Dorpsplein Manolates. Moussaka, lam, konijn stifado, zucchini ballen. Bestel de Valsamo Ale — lokaal Samos-biertje! Beoordeling 4.7/5.'},
+      {t:'Bus terug via Platanakia', d:'Afdalen naar Platanakia en bus terug naar Kokkari — je hoeft de route niet terug te lopen.'},
+    ]
+  },
+  { n:'3', t:'Stranddag Tsamadou & Lemonakia',
+    tags:[['strand','beach'],['rustdag','rest']],
+    acts:[
+      {t:'Tsamadou Beach', d:'2 km van Kokkari, beschutte baai, kristalhelder water. Gratis ligbedden bij beachbar Navagos bij consumptie. 4.6/5 — 1350+ reviews. Let op: rechterhelft is naturistenstrand.'},
+      {t:'Snorkelen bij Lemonakia', d:'Direct naast Tsamadou, rustiger en lokaler. Linkerkant meest authentiek. Ligbedden ca. €6. Restaurant Andreas Place aanwezig.'},
+      {t:'Zonsondergang Potami Beach', d:'Balkon van de Agios Nikolaos kapel — perfecte plek om de zon te zien ondergaan over het water.'},
+    ]
+  },
+  { n:'4', t:'Hike naar Seitani beaches',
+    tags:[['wandelen','hike'],['strand','beach']],
+    acts:[
+      {t:'Potami → Mikro Seitani', d:'25 min lopen. Smal strandje met smaragdgroen water en hoge rotsen. Totale afzondering.'},
+      {t:'Mikro → Megalo Seitani', d:'Nog 50 min. Groot zandstrand, Natura 2000-gebied. Zicht op Kakoperto Gorge. Kans op Monachus-Monachus zeehond!'},
+      {t:'Let op: goed voorbereiden!', d:'Min. 2 liter water p.p., eten, zonnebescherming. Goede wandelschoenen VERPLICHT — geen slippers. Nul faciliteiten aanwezig.'},
+    ]
+  },
+  { n:'5', t:'Vakakis Winery & Restaurant Orizontas',
+    tags:[['eten & drinken','food'],['dorpje','village']],
+    acts:[
+      {t:'Vakakis Winery — proeverij', d:'Familiebedrijf 2e generatie. Tour door wijngaard + 8-9 Muscat-wijnen proeven incl. verhalen. 4.9/5 — 350+ reviews. Bel vooraf: +30 698 722 8301.'},
+      {t:'Restaurant Orizontas — avonddiner', d:'Platanos dorp, hoog in de bergen. 4.9/5 — 590 reviews — Travellers Choice 2025. RESERVEER VOORAF: +30 2273 039457. Plan voor zonsondergang (~20:00 in mei).'},
+    ]
+  },
+  { n:'6', t:'Zuidkust: Psili Ammos & Livadaki',
+    tags:[['strand','beach'],['rustdag','rest']],
+    acts:[
+      {t:'Psili Ammos — zeldzaam zandstrand', d:'Goudgeel fijn zand, ondiep helder water. Ca. 50 km van Kokkari. 4.6/5 — 680 reviews. Stop onderweg bij de flamingo\'s langs de weg!'},
+      {t:'Livadaki Beach', d:'4.6/5 — 2700+ reviews. Gratis ligbedden & kajaks bij consumptie. Open 10:00-20:30. Tel: +30 693 826 3497. Laatste 4 km onverharde weg — goed te rijden.'},
+    ]
+  },
+  { n:'7', t:'Potami waterval & Avlakia',
+    tags:[['wandelen','hike'],['dorpje','village']],
+    acts:[
+      {t:'Potami waterval wandeling', d:'1,5 km enkele richting. Langs rivier Kastania, over houten bruggetjes. Zwempoel bij de eerste waterval. Badschoenen meenemen!'},
+      {t:'Lunch bij Kosmos — Avlakia', d:'Terras direct uitkijkend op een kiezelstrandje en azuurblauwe zee. Verse vis, salades, lamskoteletten. Rustig en lokaal publiek.'},
+    ]
+  },
+  { n:'8', t:'Pythagorion & Mykali strand',
+    tags:[['dorpje','village'],['strand','beach']],
+    acts:[
+      {t:'Pythagorion verkennen', d:'Havenstad op ruines van antieke Samos — geboorteplaats van Pythagoras. Koffie bij Efzin Beach Cafe. Cocktails bij Iera Odos Art Cafe-Bar.'},
+      {t:'Mykali Beach', d:'Ligbedden slechts €2,50 — goedkoopste van het eiland! Kitesurfen, SUP huren. Restaurant Calospo aanwezig. Uitzicht op Turkse kust. 4.5/5.'},
+    ]
+  },
+  { n:'9', t:'Vrije dag & afscheid',
+    tags:[['rustdag','rest'],['strand','beach']],
+    acts:[
+      {t:'Terug naar favorieten', d:'Welk strand of dorpje verdient een herhaling? Of gewoon uitrusten en genieten van de laatste uren op Samos.'},
+      {t:'Souvenirs meenemen', d:'Muscat wijn (Vakakis), lokale olijfolie, keramiek uit Manolates, honing en marmelade — de mooiste meenemers.'},
+      {t:'Afscheidsdiner bij Asimopetra', d:'Tussen Agios Konstantinos en Kokkari. Modern Grieks, creatief en gepassioneerd team met uitstekend wijnadvies.'},
+    ]
+  },
+];
+
+var BEACHES = [
+  { n:'Tsamadou', day:'Dag 3', stars:'★★★★★', rat:'4.6/5 · 1.350+ reviews',
+    d:'Beschutte baai, 2 km van Kokkari. Kristalhelder water, ideaal voor snorkelen. Gratis ligbedden bij beachbar Navagos bij consumptie. Let op: rechterhelft is naturistenstrand.',
+    chips:[{t:'2 km van Kokkari',c:'g'},{t:'Gratis ligbedden',c:'g'},{t:'Snorkelen',c:'b'},{t:'Beachbar aanwezig',c:''}]
+  },
+  { n:'Lemonakia', day:'Dag 3', stars:'★★★★☆', rat:'4.4/5',
+    d:'Direct naast Tsamadou, rustiger en lokaler. Linkerkant meest authentiek. Restaurant Andreas Place naast het strand.',
+    chips:[{t:'Rustig & lokaal',c:'g'},{t:'€6 ligbed',c:'a'},{t:'Visrestaurant',c:''}]
+  },
+  { n:'Mikro & Megalo Seitani', day:'Dag 4', stars:'★★★★★', rat:'4.7/5 · Natura 2000',
+    d:'Spectaculair en afgelegen. Smaragdgroen water, hoge rotsen. Alleen te voet bereikbaar (1,5-2 uur hike). Nul faciliteiten — neem alles mee!',
+    chips:[{t:'Alleen te voet',c:'a'},{t:'Geen faciliteiten',c:'a'},{t:'Zeehonden',c:'b'},{t:'Totaal verlaten',c:''}]
+  },
+  { n:'Psili Ammos', day:'Dag 6', stars:'★★★★★', rat:'4.6/5 · 680 reviews',
+    d:'Zeldzaam echt zandstrand op Samos! Goudgeel fijn zand, ondiep helder water. Ca. 50 km van Kokkari. Stop bij flamingo\'s onderweg.',
+    chips:[{t:'Echt zandstrand',c:'g'},{t:'Ondiep water',c:'b'},{t:'€7 ligbed',c:'a'},{t:'Restaurant',c:''}]
+  },
+  { n:'Livadaki', day:'Dag 6', stars:'★★★★★', rat:'4.6/5 · 2.700+ reviews',
+    d:'Exotisch lichtblauw water, beschutte baai. Gratis ligbedden en kajaks bij consumptie. Open 10:00-20:30. Laatste 4 km onverharde weg.',
+    chips:[{t:'Gratis kajaks',c:'g'},{t:'Gratis ligbedden',c:'g'},{t:'10:00-20:30',c:''},{t:'Onverhard',c:'a'}]
+  },
+  { n:'Mykali', day:'Dag 8', stars:'★★★★☆', rat:'4.5/5 · 576 reviews',
+    d:'Rustig strand, weinig toeristen, lokaal publiek. Ligbedden slechts €2,50. Kitesurfen, windsurfen en SUP mogelijk. Uitzicht op Turkse kust.',
+    chips:[{t:'€2,50 ligbed',c:'g'},{t:'Kitesurfen',c:'b'},{t:'Lokaal publiek',c:''},{t:'Turks uitzicht',c:''}]
+  },
+];
+
+var INFO = [
+  { i:'🍽️', t:'Restaurant Alfa', s:'Dag 1 · Kokkari · Diner',
+    rows:[{l:'Locatie',v:'Aan het strand van Kokkari'},{l:'Score',v:'#1 Kokkari · 4.7+/5',c:'star'},{l:'Menu',v:'Gegrilde zeebaars, octopus, feta saganaki, linguine met mosselen'},{l:'Prijs',v:'Diner voor 2 ca. €60-85 · dessert vaak gratis'},{l:'Tip',v:'Vraag om een tafel aan de zeekant voor zonsondergang',c:'green'}]
+  },
+  { i:'🌿', t:'Restaurant Kallisti', s:'Dag 2 · Manolates · Lunch',
+    rows:[{l:'Locatie',v:'Dorpsplein Manolates, naast keramiekwinkel'},{l:'Score',v:'4.7/5 · beste taverna van Samos',c:'star'},{l:'Menu',v:'Moussaka, lam, konijn stifado, zucchini ballen, sinaasappeltaart'},{l:'Drankje',v:'Valsamo Ale — lokaal Samos-biertje! Bestel dit.',c:'green'}]
+  },
+  { i:'🍇', t:'Vakakis Winery', s:'Dag 5 · Megali Lakka · Proeverij',
+    rows:[{l:'Telefoon',v:'+30 698 722 8301',c:'phone'},{l:'Website',v:'vakakiswines.gr'},{l:'Score',v:'4.9/5 · 350+ reviews',c:'star'},{l:'Inhoud',v:'Tour wijngaard + 8-9 Muscat-wijnen proeven incl. uitleg'},{l:'Sfeer',v:'Picknicktafels onder olijfbomen, uitzicht Egeische Zee'},{l:'Let op',v:'BEL VOORAF voor reservering!',c:'warn'}]
+  },
+  { i:'🌄', t:'Restaurant Orizontas', s:'Dag 5 · Platanos · Avonddiner',
+    rows:[{l:'Telefoon',v:'+30 2273 039457',c:'phone'},{l:'E-mail',v:'orizontas.platanos@gmail.com'},{l:'Score',v:'4.9/5 · 590 reviews · Travellers Choice 2025',c:'star'},{l:'Reserveren',v:'VERPLICHT VOORAF RESERVEREN',c:'warn'},{l:'Menu',v:'Tuna steak, risotto, lokale geitenkaas, verse pasta'},{l:'Tip',v:'Plan voor zonsondergang ~20:00 in mei',c:'green'}]
+  },
+  { i:'🏖️', t:'Livadaki Beach', s:'Dag 6 · Oost Samos',
+    rows:[{l:'Telefoon',v:'+30 693 826 3497',c:'phone'},{l:'Open',v:'Ma-Do 10:00-20:30 · Vr-Za 10:00-21:00'},{l:'Gratis',v:'Ligbedden, kajaks, beanbags bij consumptie',c:'green'},{l:'Route',v:'Laatste 4 km onverhard — rustig rijden'}]
+  },
+  { i:'⚡', t:'Noodhulp & contacten', s:'Altijd bij de hand',
+    rows:[{l:'Noodhulp',v:'112 · ambulance / brand / politie',c:'warn'},{l:'Politie',v:'+30 22730 87100',c:'phone'},{l:'Airport',v:'+30 22730 87800'},{l:'Transavia',v:'+31 20 7179000'}]
+  },
+];
+
+var TIPS = [
+  { h:'Huurauto', c:'g', i:'🚗', items:[
+    {t:'Boek vooraf online',d:'In het hoogseizoen snel uitverkocht. Online altijd goedkoper dan op het vliegveld.'},
+    {t:'Kies een kleine auto',d:'Samos heeft smalle wegen en bochtige dorpjes. Kies een Fiat 500, VW Up of Polo.'},
+    {t:'Vergelijkingssites',d:'Sunny Cars (all-inclusive, NL support), EasyTerra, Carrentals.nl. Prijs mei: ca. €45-70/dag.'},
+    {t:'Creditcard verplicht',d:'Voor de waarborgsom bij ophalen. Rijbewijs en creditcard op dezelfde naam.'},
+    {t:'Parkeren',d:'Op het hele eiland gratis parkeren!'},
+  ]},
+  { h:'Wandelen', c:'h', i:'🥾', items:[
+    {t:'Goede schoenen verplicht',d:'Wandelschoenen nodig op route 25 (Manolates) en bij Seitani. Geen slippers!'},
+    {t:'Water meenemen',d:'Minimaal 2 liter per persoon. Bij Seitani zijn er nul faciliteiten.'},
+    {t:'Kaarten downloaden',d:'Download AllTrails of Komoot offline voor vertrek. Zoek "Nightingale Valley Samos".'},
+    {t:'Start vroeg',d:'Het wordt warm in mei. Zon pakt snel op de open hellingen.'},
+  ]},
+  { h:'Stranden', c:'b', i:'🌊', items:[
+    {t:'Waterschoenen mee!',d:'De meeste stranden zijn kiezel. Waterschoenen zijn elke dag onmisbaar.'},
+    {t:'Snorkelset',d:'Het water is kristalhelder — bij Tsamadou, Lemonakia en rondom Seitani.'},
+    {t:'Ligbedden',d:'Gratis bij consumptie (Navagos, Livadaki). Goedkoopst: Mykali €2,50.'},
+    {t:'Naturistenstrand',d:'Tsamadou: rechterhelft is naturistenstrand, linkerkant regulier.'},
+  ]},
+  { h:'Eten & drinken', c:'a', i:'🍴', items:[
+    {t:'Reserveer vooraf!',d:'Orizontas en Vakakis Winery VERPLICHT vooraf reserveren. Doe dit voor vertrek.'},
+    {t:'Muscat wijn proeven',d:'Samos staat bekend om zijn zoete Muscat-wijn. Laat de sommelier bij Orizontas adviseren.'},
+    {t:'Valsamo Ale',d:'Lokaal Samos-biertje. Bestel dit bij Kallisti in Manolates.'},
+    {t:'Etenstijden',d:'Grieken eten laat — restaurants gaan rond 19:30-20:00 vol. Lunch 13:00-15:00.'},
+  ]},
+  { h:'Meeneemchecklist', c:'g', i:'✓', items:[
+    {t:'Waterschoenen',d:'Kiezelstranden en de Potami waterval.'},
+    {t:'Wandelschoenen',d:'Nachtegaalvallei (dag 2), Seitani (dag 4), Potami waterval (dag 7).'},
+    {t:'Snorkelset',d:'Tsamadou, Lemonakia en bij de Seitani stranden.'},
+    {t:'Zonnebrand F50+',d:'Griekenland in mei is al flink warm.'},
+    {t:'Creditcard',d:'Verplicht voor huurauto waarborgsom.'},
+    {t:'Apps offline',d:'AllTrails + Komoot + Google Maps offline opslaan voor Samos.'},
+    {t:'Badschoenen',d:'Voor de zwempoelen bij de Potami waterval.'},
+  ]},
+];
+
+// ── RENDER DAYS ───────────────────────────────────────────────────────────
+function renderDays() {
+  var html = '';
+  for (var i = 0; i < DAYS.length; i++) {
+    var d = DAYS[i];
+    var tags = '';
+    for (var j = 0; j < d.tags.length; j++) {
+      tags += '<span class="tag t-' + d.tags[j][1] + '">' + d.tags[j][0] + '</span>';
+    }
+    var acts = '';
+    for (var k = 0; k < d.acts.length; k++) {
+      acts += '<div class="ar"><div class="adot"></div><div><div class="at2">' + d.acts[k].t + '</div><div class="ad">' + d.acts[k].d + '</div></div></div>';
+    }
+    html += '<div class="di"><div class="dh"><div class="dnb">' + d.n + '</div><div style="flex:1;min-width:0"><div class="dti">' + d.t + '</div><div class="dtags">' + tags + '</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg></div><div class="db">' + acts + '</div></div>';
+  }
+  document.getElementById('day-list').innerHTML = html;
+
+  // click handlers
+  document.querySelectorAll('.dh').forEach(function(dh) {
+    dh.addEventListener('click', function() {
+      this.parentElement.classList.toggle('open');
+    });
+  });
+}
+
+// ── RENDER BEACHES ────────────────────────────────────────────────────────
+function renderBeaches() {
+  var html = '';
+  for (var i = 0; i < BEACHES.length; i++) {
+    var b = BEACHES[i];
+    var chips = '';
+    for (var j = 0; j < b.chips.length; j++) {
+      chips += '<span class="chip chip-' + b.chips[j].c + '">' + b.chips[j].t + '</span>';
+    }
+    html += '<div class="bc"><div class="bb"><div class="bnw"><div class="bn">' + b.n + '</div><div class="bd2">' + b.day + '</div></div></div><div class="bbody"><div class="bst">' + b.stars + ' <span style="font-size:11px;color:var(--gray);font-family:sans-serif">' + b.rat + '</span></div><div class="bdesc">' + b.d + '</div><div class="chips">' + chips + '</div></div></div>';
+  }
+  document.getElementById('beach-grid').innerHTML = html;
+}
+
+// ── RENDER INFO ───────────────────────────────────────────────────────────
+function renderInfo() {
+  var html = '';
+  for (var i = 0; i < INFO.length; i++) {
+    var card = INFO[i];
+    var rows = '';
+    for (var j = 0; j < card.rows.length; j++) {
+      var r = card.rows[j];
+      var cls = r.c || '';
+      var val = r.v;
+      if (cls === 'phone') val = '<a href="tel:' + r.v.replace(/\s/g,'') + '">' + r.v + '</a>';
+      rows += '<div class="ir"><div class="il">' + r.l + '</div><div class="iv ' + cls + '">' + val + '</div></div>';
+    }
+    html += '<div class="ic2"><div class="ich"><div class="ichi">' + card.i + '</div><div><div class="icht">' + card.t + '</div><div class="ichs">' + card.s + '</div></div></div>' + rows + '</div>';
+  }
+  document.getElementById('info-list').innerHTML = html;
+}
+
+// ── RENDER TIPS ───────────────────────────────────────────────────────────
+function renderTips() {
+  var html = '';
+  for (var i = 0; i < TIPS.length; i++) {
+    var block = TIPS[i];
+    var items = '';
+    for (var j = 0; j < block.items.length; j++) {
+      items += '<div class="ti"><div class="tit">' + block.items[j].t + '</div><div class="tid">' + block.items[j].d + '</div></div>';
+    }
+    html += '<div class="tb"><div class="tbh ' + block.c + '">' + block.i + ' ' + block.h + '</div>' + items + '</div>';
+  }
+  document.getElementById('tips-list').innerHTML = html;
+}
+
+// ── COUNTDOWN ─────────────────────────────────────────────────────────────
+function tick() {
+  var target = new Date('2026-05-16T06:40:00');
+  var diff = target - new Date();
+  if (diff < 0) diff = 0;
+  document.getElementById('cd-d').textContent = Math.floor(diff / 86400000);
+  document.getElementById('cd-h').textContent = Math.floor((diff % 86400000) / 3600000);
+  document.getElementById('cd-m').textContent = Math.floor((diff % 3600000) / 60000);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+renderDays();
+renderBeaches();
+renderInfo();
+renderTips();
+tick();
+setInterval(tick, 30000);
+</script>
+</body>
+</html>
